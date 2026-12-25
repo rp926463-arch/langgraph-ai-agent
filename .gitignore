@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# Secrets / local env (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Runtime data (keep data/.gitkeep)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/faiss/
+data/chroma/
+data/uploads/
+!data/.gitkeep
+
+# IDE / OS / local tooling
+.idea/
+.vscode/
+.cursor/
+.DS_Store
+*.swp
+*.log
+
+# Streamlit
+.streamlit/secrets.toml

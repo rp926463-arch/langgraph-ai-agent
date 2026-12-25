@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langgraph-ai-agent"
+version = "0.1.0"
+description = "Modular LangGraph agentic chatbot with swappable LLM, embeddings, checkpointer, and vector store"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "langgraph-ai-agent contributors" }]
+keywords = ["langgraph", "langchain", "agent", "rag", "streamlit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "langgraph>=0.4,<2",
+  "langchain-core>=0.3,<2",
+  "langgraph-checkpoint-sqlite>=2,<4",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.3,<3",
+  "python-dotenv>=1.0,<2",
+  "requests>=2.31,<3",
+  "langchain-tavily>=0.2,<1",
+  "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+gemini = ["langchain-google-genai>=4.3.7,<5"]
+openai = ["langchain-openai>=0.2,<1"]
+rag = [
+  "langchain-community>=0.3,<1",
+  "langchain-text-splitters>=0.3,<2",
+  "faiss-cpu>=1.8,<2",
+  "pypdf>=4,<8",
+  "chromadb>=0.5,<1",
+]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.6,<1",
+  "mypy>=1.11,<2",
+]
+all = [
+  "langgraph-ai-agent[gemini,openai,rag,dev]",
+]
+
+[project.scripts]
+langgraph-ai-agent = "langgraph_ai_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/example/langgraph-ai-agent"
+Documentation = "https://github.com/example/langgraph-ai-agent#readme"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+langgraph_ai_agent = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+strict_optional = true
